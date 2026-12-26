@@ -1,9 +1,9 @@
 
 from mcp.server.fastmcp import FastMCP
 
-from .database import init_db
-from . import services
 
+from backend.database import init_db
+from backend import services
 
 mcp = FastMCP("Spend-MCP")
 
