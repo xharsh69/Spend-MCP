@@ -1,8 +1,13 @@
-
 import sqlite3
+import os
 from pathlib import Path
 
-DB_PATH = Path(__file__).resolve().parent.parent / "expenses.db"
+# Cloud-compatible database directory
+DB_DIR = Path(os.getenv("SPEND_DATA_DIR", "/tmp/spend-mcp-data"))
+DB_DIR.mkdir(parents=True, exist_ok=True)
+
+DB_PATH = DB_DIR / "expenses.db"
+
 
 
 def get_db():
